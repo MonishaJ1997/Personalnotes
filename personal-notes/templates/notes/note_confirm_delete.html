@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="alert alert-danger">
+  <h4>Delete this note?</h4>
+  <p><strong>{{ object.title }}</strong></p>
+
+  <!-- DELETE FORM -->
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger">Yes, delete</button>
+    <a class="btn btn-secondary" href="{% url 'note-detail' object.pk %}">No, go back</a>
+  </form>
+</div>
+{% endblock %}

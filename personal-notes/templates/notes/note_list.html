@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">
+    {% if user.is_superuser %}All Notes{% else %}My Notes{% endif %}
+  </h3>
+  <a class="btn btn-primary" href="{% url 'note-create' %}">+ Create</a>
+</div>
+
+{% if notes %}
+  <div class="list-group">
+    {% for note in notes %}
+      <a class="list-group-item list-group-item-action" href="{% url 'note-detail' note.pk %}">
+        <div class="d-flex justify-content-between">
+          <strong>{{ note.title }}</strong>
+          <small class="text-muted">{{ note.updated_at|date:"Y-m-d H:i" }}</small>
+        </div>
+        {% if user.is_superuser %}
+          <small class="text-muted">Owner: {{ note.owner.username }}</small>
+        {% endif %}
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-secondary">No notes yet.</div>
+{% endif %}
+{% endblock %}
